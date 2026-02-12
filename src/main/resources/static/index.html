@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Page</title>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    body::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('images/fondo.jpg');
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        z-index: -2;
+        opacity: 1;
+        transition: opacity 2s ease;
+    }
+
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 2s ease;
+    }
+
+    body.login-hover::before {
+        background-image: url('images/login1.jpg');
+        opacity: 1;
+    }
+
+    body.login-hover::after {
+         opacity: 0;
+    }
+
+    body.register-hover::before {
+        background-image: url('images/register.jpg');
+        opacity: 1;
+    }
+
+    body.register-hover::after {
+         opacity: 0;
+    }
+
+    body:not(.login-hover):not(.register-hover)::before {
+          opacity: 0;
+    }
+    body:not(.login-hover):not(.register-hover)::after {
+          opacity: 1;
+    }
+
+    .container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    width: 400px;
+    z-index: 1;
+    transition: all 0.3s ease;
+    transform: translate(-00px, +50px); /* NUEVO: mueve el cuadro */
+    backdrop-filter: blur(3px);
+    }
+
+    .container:hover {
+        transform: scale(1.02);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-section {
+        display: flex;
+        align-items: center;
+        margin-bottom: 25px;
+        width: 100%;
+    }
+
+    img {
+        width: 100px;
+        margin-right: 20px;
+        border-radius: 5px;
+    }
+
+    .text-container {
+        text-align: left;
+        width: 100%;
+    }
+
+    h1 {
+        color: #333;
+        margin: 0 0 12px 0;
+        font-size: 24px;
+    }
+
+    p {
+        margin: 0 0 25px 0;
+        color: #555;
+        font-size: 15px;
+    }
+
+    button {
+        margin: 8px 0;
+        padding: 13px;
+        font-size: 16px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #007BFF;
+        color: white;
+        transition: all 0.3s;
+        width: 100%;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .language-selector {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 12px;
+        background: transparent;
+        padding: 5px;
+        z-index: 2;
+    }
+
+    .language-btn {
+        padding: 6px 16px;
+        font-size: 14px;
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(5px);
+    }
+
+    .language-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .language-btn.active {
+        background: #007BFF;
+        border-color: #007BFF;
+    }
+
+    .about-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background-color: #007BFF;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+        z-index: 2;
+      transition: all 0.3s ease;
+      width: auto;
+    }
+
+    .about-btn:hover {
+        background-color: #0056b3;
+        transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+
+<button class="about-btn" onclick="location.href='about.html'">
+  <span id="about-text">About Russia</span>
+</button>
+
+
+
+<div class="language-selector">
+  <button class="language-btn active" onclick="changeLanguage('en')">English</button>
+  <button class="language-btn" onclick="changeLanguage('es')">Español</button>
+  <button class="language-btn" onclick="changeLanguage('ru')">Русский</button>
+</div>
+
+<div class="container">
+  <div class="logo-section">
+    <img src="images/sello.jpg" alt="Logo">
+    <div class="text-container">
+      <h1 id="welcome-text">Welcome</h1>
+      <p id="instruction-text">Please select an option:</p>
+    </div>
+  </div>
+
+  <button
+          onmouseover="document.body.classList.add('login-hover')"
+          onmouseout="document.body.classList.remove('login-hover')"
+          onclick="location.href='login.html'">
+    <span id="login-text">Login</span>
+  </button>
+  <button
+          onmouseover="document.body.classList.add('register-hover')"
+          onmouseout="document.body.classList.remove('register-hover')"
+          onclick="location.href='register.html'">
+    <span id="register-text">Register</span>
+  </button>
+</div>
+
+<script>
+  const translations = {
+    en: {
+      welcome: "Welcome",
+      instruction: "Please select an option:",
+      login: "Login",
+      register: "Register",
+      about: "About Russia"
+    },
+    es: {
+      welcome: "Bienvenido",
+      instruction: "Por favor seleccione una opción:",
+      login: "Iniciar sesión",
+      register: "Registrarse",
+      about: "Sobre Rusia"
+    },
+    ru: {
+      welcome: "Добро пожаловать",
+      instruction: "Пожалуйста, выберите вариант:",
+      login: "Войти",
+      register: "Зарегистрироваться",
+      about: "О России"
+    }
+  };
+
+  function changeLanguage(lang) {
+    document.getElementById('welcome-text').textContent = translations[lang].welcome;
+    document.getElementById('instruction-text').textContent = translations[lang].instruction;
+    document.getElementById('login-text').textContent = translations[lang].login;
+    document.getElementById('register-text').textContent = translations[lang].register;
+    document.getElementById('about-text').textContent = translations[lang].about;
+
+    document.querySelectorAll('.language-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('onclick').includes(lang)) {
+        btn.classList.add('active');
+      }
+    });
+
+    localStorage.setItem('preferredLanguage', lang);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    const savedLang = localStorage.getItem('preferredLanguage') || 'en';
+    changeLanguage(savedLang);
+  });
+</script>
+</body>
+</html>

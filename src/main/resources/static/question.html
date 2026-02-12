@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background: url('images/fondo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+
+        .main-container {
+            width: 90%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        .main-container:hover {
+            transform: scale(1.01);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0056b3;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        h2 {
+            margin-top: 25px;
+            color: #333;
+            font-size: 22px;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 8px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        #subject-selection {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #subjects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        #subjects-container div {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        #subjects-container div:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        #start-test {
+            background: #28a745;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        #questions-form {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .error-message {
+            color: #dc3545;
+            padding: 15px;
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid #dc3545;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+
+        .button-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .question-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-item h3 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+
+        .question-item ol {
+            padding-left: 20px;
+        }
+
+        .question-item li {
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .question-item li:hover {
+            background: #f0f8ff;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                width: 95%;
+                padding: 20px;
+            }
+
+            #subjects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <h1 id="knowledge-test-title">Prueba de Conocimiento</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Email</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td id="user-id"></td>
+            <td id="user-name"></td>
+            <td id="user-email"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div id="subject-selection">
+        <h2 id="select-subjects-title">Selecciona 3 materias (Ruso es opcional)</h2>
+        <div id="subjects-container"></div>
+        <button id="start-test">Comenzar Prueba</button>
+    </div>
+
+    <div id="error-container" class="error-message" style="display: none;"></div>
+
+    <form id="questions-form">
+        <h2 id="questions-title">Preguntas</h2>
+        <div id="questions-container"></div>
+        <div class="button-group">
+            <button type="submit">Enviar Respuestas</button>
+            <button type="button" id="view-results-button">Ver Resultados</button>
+        </div>
+    </form>
+</div>
+
+<script src="translation_questions.js"></script>
+<script>
+    // Cargar idioma guardado al iniciar la página
+    document.addEventListener('DOMContentLoaded', function () {
+        const savedLang = localStorage.getItem('preferredLanguage') || 'es';
+        applyLanguage(savedLang);
+
+        // Cargar datos del usuario y materias
+        loadUserData();
+    });
+
+    function applyLanguage(lang) {
+        const trans = translations[lang];
+        document.getElementById('knowledge-test-title').textContent = trans.knowledgeTestTitle;
+        document.getElementById('select-subjects-title').textContent = trans.selectSubjectsTitle;
+        document.getElementById('questions-title').textContent = trans.questionsTitle;
+        document.getElementById('start-test').textContent = trans.startTest;
+        document.getElementById('view-results-button').textContent = trans.viewResults;
+        document.querySelector('#questions-form button[type="submit"]').textContent = trans.submitAnswers;
+
+        // Actualizar encabezados de tabla si existen
+        const ths = document.querySelectorAll('thead th');
+        if (ths.length === 3) {
+            ths[0].textContent = trans.tableHeaders[0];
+            ths[1].textContent = trans.tableHeaders[1];
+            ths[2].textContent = trans.tableHeaders[2];
+        }
+    }
+
+    function loadUserData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const userName = urlParams.get("name");
+
+        fetch(`http://localhost:8080/api/users/current?name=${userName}`)
+            .then(response => {
+                if (!response.ok) throw new Error("Usuario no encontrado");
+                return response.json();
+            })
+            .then(user => {
+                document.getElementById("user-id").textContent = user.id;
+                document.getElementById("user-name").textContent = user.name;
+                document.getElementById("user-email").textContent = user.email;
+                return fetch('http://localhost:8080/api/questions/subjects');
+            })
+            .then(response => {
+                if (!response.ok) throw new Error("Error cargando materias");
+                return response.json();
+            })
+            .then(subjects => {
+                const container = document.getElementById('subjects-container');
+                container.innerHTML = '';
+
+                const savedLang = localStorage.getItem('preferredLanguage') || 'es';
+
+                subjects.forEach(subject => {
+                    // Traduce el nombre de la materia
+                    const translatedName = subjectTranslations[subject.name]?.[savedLang] || subject.name;
+
+                    const div = document.createElement('div');
+                    div.innerHTML = `
+                        <input type="checkbox" id="subject-${subject.id}" value="${subject.id}">
+                        <label for="subject-${subject.id}">${translatedName}</label>
+                    `;
+                    container.appendChild(div);
+                });
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById('error-container').textContent = "Error: " + error.message;
+                document.getElementById('error-container').style.display = 'block';
+            });
+    }
+
+    // Manejar inicio del test
+    document.getElementById('start-test').addEventListener('click', () => {
+        const checkboxes = document.querySelectorAll('#subjects-container input[type="checkbox"]:checked');
+        const selectedSubjects = Array.from(checkboxes).map(cb => parseInt(cb.value));
+
+        if (selectedSubjects.length !== 3) {
+            alert("Debes seleccionar exactamente 3 materias");
+            return;
+        }
+
+        document.getElementById('error-container').style.display = 'none';
+
+        fetch(`http://localhost:8080/api/questions/random?subjectIds=${selectedSubjects.join(',')}`)
+            .then(response => {
+                if (!response.ok) throw new Error("Error cargando preguntas");
+                return response.json();
+            })
+            .then(questions => {
+                if (questions.length === 0) throw new Error('No hay preguntas para las materias seleccionadas');
+
+                document.getElementById('subject-selection').style.display = 'none';
+                document.getElementById('questions-form').style.display = 'block';
+
+                const container = document.getElementById('questions-container');
+                container.innerHTML = '';
+
+                const lang = localStorage.getItem('preferredLanguage') || 'es';
+
+                questions.forEach((question, index) => {
+                    const questionDiv = document.createElement('div');
+                    questionDiv.className = 'question-item';
+
+                    // Traducir pregunta
+                    const translatedText = translateQuestion(question.questionText, lang);
+
+                    questionDiv.innerHTML = `
+                        <h3>${index + 1}. ${translatedText}</h3>
+                        <input type="hidden" name="questionId_${index}" value="${question.id}">
+                        ${question.questionImage ? `<img src="http://localhost:8080/${question.questionImage}" alt="Imagen de pregunta">` : ''}
+                        ${question.type === 'multiple' ? `
+                            <ol>
+                                <li><input type="radio" name="answer_${index}" value="${question.option1}" required> ${question.option1}</li>
+                                <li><input type="radio" name="answer_${index}" value="${question.option2}" required> ${question.option2}</li>
+                                <li><input type="radio" name="answer_${index}" value="${question.option3}" required> ${question.option3}</li>
+                                <li><input type="radio" name="answer_${index}" value="${question.option4}" required> ${question.option4}</li>
+                            </ol>
+                        ` : `
+                            <p>Escribe tu respuesta: <input type="text" name="answer_${index}" required></p>
+                        `}
+                    `;
+                    container.appendChild(questionDiv);
+                });
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById('error-container').textContent = error.message;
+                document.getElementById('error-container').style.display = 'block';
+            });
+    });
+
+    // Manejar envío de formulario
+    document.getElementById('questions-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const userId = document.getElementById("user-id").textContent;
+        const answers = [];
+        const questionDivs = document.querySelectorAll('#questions-container > div');
+
+        questionDivs.forEach((div, index) => {
+            const questionId = div.querySelector(`input[name="questionId_${index}"]`).value;
+            const selectedAnswer = div.querySelector(`input[name="answer_${index}"]:checked`) ||
+                div.querySelector(`input[name="answer_${index}"]`);
+
+            if (selectedAnswer) {
+                answers.push({
+                    questionId: questionId,
+                    answer: selectedAnswer.value,
+                    userId: userId
+                });
+            }
+        });
+
+        fetch('http://localhost:8080/api/user-answers', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(answers),
+        })
+            .then(response => {
+                if (!response.ok) throw new Error("Error enviando respuestas");
+                window.location.href = `resultados.html?userId=${userId}`;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById('error-container').textContent = error.message;
+                document.getElementById('error-container').style.display = 'block';
+            });
+    });
+
+    // Manejar botón "Ver Resultados"
+    document.getElementById('view-results-button').addEventListener('click', () => {
+        const userId = document.getElementById("user-id").textContent;
+        window.location.href = `resultados.html?userId=${userId}`;
+    });
+</script>
+</body>
+</html>

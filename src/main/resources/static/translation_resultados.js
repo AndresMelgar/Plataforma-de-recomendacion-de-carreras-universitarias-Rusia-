@@ -1,0 +1,205 @@
+const translations = {
+  es: {
+    testResultsTitle: "Resultados del Examen",
+    totalQuestionsLabel: "Total de Preguntas",
+    answeredQuestionsLabel: "Preguntas Respondidas",
+    correctAnswersLabel: "Respuestas Correctas",
+    incorrectAnswersLabel: "Respuestas Incorrectas",
+    performanceBySubject: "Desempeño por Materia",
+    recommendedCareers: "Carreras Recomendadas",
+    recommendedCourseTitle: "📘 Curso Recomendado",
+    recommendedCourseText: "Según tu menor rendimiento, se recomienda revisar el siguiente curso:",
+    recommendedCourseButton: "Ver Curso",
+    correctAnswersShort: "correctas",         // ← ¡ESTO es lo nuevo!
+    errorMessage: "Error cargando los resultados"
+  },
+  en: {
+    testResultsTitle: "Test Results",
+    totalQuestionsLabel: "Total Questions",
+    answeredQuestionsLabel: "Questions Answered",
+    correctAnswersLabel: "Correct Answers",
+    incorrectAnswersLabel: "Incorrect Answers",
+    performanceBySubject: "Performance by Subject",
+    recommendedCareers: "Recommended Careers",
+    recommendedCourseTitle: "📘 Recommended Course",
+    recommendedCourseText: "Based on your lowest score, we recommend the following course:",
+    recommendedCourseButton: "View Course",
+    correctAnswersShort: "correct",           // ← ¡Esto también!
+    errorMessage: "Error loading results"
+  },
+  ru: {
+    testResultsTitle: "Результаты теста",
+    totalQuestionsLabel: "Общее количество вопросов",
+    answeredQuestionsLabel: "Ответов на вопросы",
+    correctAnswersLabel: "Правильные ответы",
+    incorrectAnswersLabel: "Неправильные ответы",
+    performanceBySubject: "Результаты по предметам",
+    recommendedCareers: "Рекомендуемые специальности",
+    recommendedCourseTitle: "📘 Рекомендуемый курс",
+    recommendedCourseText: "На основе вашего самого низкого результата, мы рекомендуем следующий курс:",
+    recommendedCourseButton: "Посмотреть курс",
+    correctAnswersShort: "верно",             // ← Y este también
+    errorMessage: "Ошибка загрузки результатов"
+  }
+};
+
+
+// Diccionario de materias
+const subjectTranslations = {
+  "Mathematics":       { es: "Matemáticas", ru: "Математика", en: "Mathematics" },
+  "Computer Science":  { es: "Informática", ru: "Информатика", en: "Computer Science" },
+  "Russian Language":  { es: "Idioma ruso", ru: "Русский язык", en: "Russian Language" },
+  "English Language":  { es: "Idioma inglés", ru: "Английский язык", en: "English Language" },
+  "Physics":           { es: "Física", ru: "Физика", en: "Physics" },
+  "Chemistry":         { es: "Química", ru: "Химия", en: "Chemistry" },
+  "Biology":           { es: "Biología", ru: "Биология", en: "Biology" },
+  "Geography":         { es: "Geografía", ru: "География", en: "Geography" },
+  "Social Studies":    { es: "Estudios sociales", ru: "Обществознание", en: "Social Studies" },
+  "French Language":   { es: "Idioma francés", ru: "Французский язык", en: "French Language" },
+  "German Language":   { es: "Idioma alemán", ru: "Немецкий язык", en: "German Language" },
+  "Spanish Language":  { es: "Idioma español", ru: "Испанский язык", en: "Spanish Language" },
+  "Literature":        { es: "Literatura", ru: "Литература", en: "Literature" },
+  "History":           { es: "Historia", ru: "История", en: "History" }
+};
+
+// 🔁 Diccionario de carreras
+const careerTranslations = {
+  "Biology": { es: "Biología", ru: "Биология", en: "Biology" },
+  "Pedagogical studies": { es: "Estudios pedagógicos", ru: "Педагогические науки", en: "Pedagogical studies" },
+  "General Medicine": { es: "Medicina general", ru: "Лечебное дело", en: "General Medicine" },
+  "General Medicine (in English)": { es: "Medicina general (en inglés)", ru: "Лечебное дело (на английском)", en: "General Medicine (in English)" },
+  "Dentistry": { es: "Odontología", ru: "Стоматология", en: "Dentistry" },
+  "Pharmacy": { es: "Farmacia", ru: "Фармация", en: "Pharmacy" },
+  "Medical Biochemistry": { es: "Bioquímica médica", ru: "Медицинская биохимия", en: "Medical Biochemistry" },
+  "Ecology and Natural resources management": { es: "Ecología y gestión de recursos naturales", ru: "Экология и природопользование", en: "Ecology and Natural resources management" },
+  "Soil studies": { es: "Edafología", ru: "Почвоведение", en: "Soil studies" },
+  "Geology": { es: "Geología", ru: "Геология", en: "Geology" },
+  "Geology and geochemistry of fossil fuels": { es: "Geología y geoquímica de combustibles fósiles", ru: "Геология и геохимия горючих ископаемых", en: "Geology and geochemistry of fossil fuels" },
+  "Geophysics": { es: "Geofísica", ru: "Геофизика", en: "Geophysics" },
+  "Engineering geology and hydrogeology": { es: "Geología e hidrogeología ingenieril", ru: "Инженерная геология и гидрогеология", en: "Engineering geology and hydrogeology" },
+  "Petroleum engineering": { es: "Ingeniería petrolera", ru: "Нефтегазовое дело", en: "Petroleum engineering" },
+  "International relations": { es: "Relaciones internacionales", ru: "Международные отношения", en: "International relations" },
+  "Foreign economic relations and international cooperation": { es: "Relaciones económicas exteriores y cooperación internacional", ru: "Внешнеэкономические связи и международное сотрудничество", en: "Foreign economic relations and international cooperation" },
+  "Oriental and African studies (Asian/African languages)": { es: "Estudios orientales y africanos (lenguas asiáticas/africanas)", ru: "Востоковедение и африканистика (азиатские/африканские языки)", en: "Oriental and African studies (Asian/African languages)" },
+  "Oriental and African studies (Arabic and Oriental languages)": { es: "Estudios orientales y africanos (lenguas árabes y orientales)", ru: "Востоковедение и африканистика (арабские и восточные языки)", en: "Oriental and African studies (Arabic and Oriental languages)" },
+  "Economics and international economic relations of Asian and African countries": { es: "Economía y relaciones económicas internacionales de países asiáticos y africanos", ru: "Экономика и международные экономические отношения стран Азии и Африки", en: "Economics and international economic relations of Asian and African countries" },
+  "Economics (APEC countries)": { es: "Economía (países APEC)", ru: "Экономика (страны АТЭС)", en: "Economics (APEC countries)" },
+  "Foreign Regional Studies": { es: "Estudios regionales extranjeros", ru: "Зарубежное регионоведение", en: "Foreign Regional Studies" },
+  "Regional Studies of Russia": { es: "Estudios regionales de Rusia", ru: "Регионоведение России", en: "Regional Studies of Russia" },
+  "History (World history)": { es: "Historia (Historia mundial)", ru: "История (всеобщая история)", en: "History (World history)" },
+  "History (International relations)": { es: "Historia (Relaciones internacionales)", ru: "История (международные отношения)", en: "History (International relations)" },
+  "History (Turkic peoples)": { es: "Historia (Pueblos túrquicos)", ru: "История (тюркские народы)", en: "History (Turkic peoples)" },
+  "Pedagogical studies (History and foreign languages)": { es: "Estudios pedagógicos (Historia y lenguas extranjeras)", ru: "Педагогические науки (история и иностранные языки)", en: "Pedagogical studies (History and foreign languages)" },
+  "Pedagogical studies (History, Social Science)": { es: "Estudios pedagógicos (Historia y Ciencias Sociales)", ru: "Педагогические науки (история и обществознание)", en: "Pedagogical studies (History, Social Science)" },
+  "Anthropology and ethnology": { es: "Antropología y etnología", ru: "Антропология и этнология", en: "Anthropology and ethnology" },
+  "Cultural studies": { es: "Estudios culturales", ru: "Культурология", en: "Cultural studies" },
+  "Tourism": { es: "Turismo", ru: "Туризм", en: "Tourism" },
+  "Linguistics": { es: "Lingüística", ru: "Лингвистика", en: "Linguistics" },
+  "Mathematics (Mathematics in digital economy)": { es: "Matemáticas (Matemáticas en economía digital)", ru: "Математика (Математика в цифровой экономике)", en: "Mathematics (Mathematics in digital economy)" },
+  "Mechanics and mathematical modelling": { es: "Mecánica y modelado matemático", ru: "Механика и математическое моделирование", en: "Mechanics and mathematical modelling" },
+  "Mathematics and computer sciences (Data science)": { es: "Matemáticas y ciencias de la computación (Ciencia de datos)", ru: "Математика и компьютерные науки (Наука о данных)", en: "Mathematics and computer sciences (Data science)" },
+  "Pedagogical studies (Mathematics, informatics and information technologies)": { es: "Estudios pedagógicos (Matemáticas, informática y tecnologías de la información)", ru: "Педагогическое образование (Математика, информатика и ИКТ)", en: "Pedagogical studies (Mathematics, informatics and information technologies)" },
+  "Applied mechanics": { es: "Mecánica aplicada", ru: "Прикладная механика", en: "Applied mechanics" },
+  "Physics": { es: "Física", ru: "Физика", en: "Physics" },
+  "Radiophysics": { es: "Radiofísica", ru: "Радиофизика", en: "Radiophysics" },
+  "Astronomy": { es: "Astronomía", ru: "Астрономия", en: "Astronomy" },
+  "Geodesy and distant zoning": { es: "Geodesia y teledetección", ru: "Геодезия и дистанционное зондирование", en: "Geodesy and distant zoning" },
+  "Innovatics": { es: "Innovática", ru: "Инноватика", en: "Innovatics" },
+  "Nanotechnologies and microsystems engineering": { es: "Nanotecnologías e ingeniería de microsistemas", ru: "Нанотехнологии и микросистемная техника", en: "Nanotechnologies and microsystems engineering" },
+  "Biotechnical systems and technologies": { es: "Sistemas y tecnologías biotécnicas", ru: "Биотехнические системы и технологии", en: "Biotechnical systems and technologies" },
+  "Pedagogical studies (Physics and Mathematics)": { es: "Estudios pedagógicos (Física y Matemáticas)", ru: "Педагогическое образование (Физика и математика)", en: "Pedagogical studies (Physics and Mathematics)" },
+  "Chemistry": { es: "Química", ru: "Химия", en: "Chemistry" },
+  "Pedagogical studies (Chemistry)": { es: "Estudios pedagógicos (Química)", ru: "Педагогическое образование (Химия)", en: "Pedagogical studies (Chemistry)" },
+  "Law (General profile)": { es: "Derecho (Perfil general)", ru: "Юриспруденция (Общий профиль)", en: "Law (General profile)" },
+  "Professional education (by branches)": { es: "Educación profesional (por ramas)", ru: "Профессиональное обучение (по отраслям)", en: "Professional education (by branches)" },
+  "Judicial and prosecution activities": { es: "Actividades judiciales y de fiscalía", ru: "Судебная и прокурорская деятельность", en: "Judicial and prosecution activities" },
+  "Applied mathematics and informatics": { es: "Matemáticas aplicadas e informática", ru: "Прикладная математика и информатика", en: "Applied mathematics and informatics" },
+  "Applied mathematics": { es: "Matemáticas aplicadas", ru: "Прикладная математика", en: "Applied mathematics" },
+  "Fundamental informatics and information technologies": { es: "Informática fundamental y tecnologías de la información", ru: "Фундаментальная информатика и информационные технологии", en: "Fundamental informatics and information technologies" },
+  "Information systems and technologies": { es: "Sistemas y tecnologías de la información", ru: "Информационные системы и технологии", en: "Information systems and technologies" },
+  "Applied informatics": { es: "Informática aplicada", ru: "Прикладная информатика", en: "Applied informatics" },
+  "Business informatics": { es: "Informática empresarial", ru: "Бизнес-информатика", en: "Business informatics" },
+  "Pedagogical studies (Russian language)": { es: "Estudios pedagógicos (Lengua rusa)", ru: "Педагогическое образование (Русский язык)", en: "Pedagogical studies (Russian language)" },
+  "Pedagogical studies (Foreign language)": { es: "Estudios pedagógicos (Lengua extranjera)", ru: "Педагогическое образование (Иностранный язык)", en: "Pedagogical studies (Foreign language)" },
+  "Pedagogical studies (Foreign French language)": { es: "Estudios pedagógicos (Lengua francesa)", ru: "Педагогическое образование (Французский язык)", en: "Pedagogical studies (Foreign French language)" },
+
+  "Professional training (Interior design)": { es: "Formación profesional (Diseño de interiores)", ru: "Профессиональное обучение (дизайн интерьера)", en: "Professional training (Interior design)" },
+
+  "Pedagogical studies (Tatar and English languages)": { es: "Estudios pedagógicos (Tártaro e inglés)", ru: "Педагогическое образование (татарский и английский языки)", en: "Pedagogical studies (Tatar and English languages)" },
+
+
+  "Pedagogical studies (English and second foreign language)": { es: "Estudios pedagógicos (Inglés y segundo idioma extranjero)", ru: "Педагогическое образование (английский и второй иностранный язык)", en: "Pedagogical studies (English and second foreign language)" },
+  "Philology (Russian language and literature)": { es: "Filología (Idioma y literatura rusa)", ru: "Филология (русский язык и литература)", en: "Philology (Russian language and literature)" },
+  "Philology (Russian as a foreign language)": { es: "Filología (Ruso como lengua extranjera)", ru: "Филология (русский как иностранный)", en: "Philology (Russian as a foreign language)" },
+  "Philology (Tatar language and journalism)": { es: "Filología (Idioma tártaro y periodismo)", ru: "Филология (татарский язык и журналистика)", en: "Philology (Tatar language and journalism)" },
+  "Philology (English and translation studies)": { es: "Filología (Inglés y traducción)", ru: "Филология (английский и переводоведение)", en: "Philology (English and translation studies)" },
+  "Philology (Spanish and translation studies)": { es: "Filología (Español y traducción)", ru: "Филология (испанский и переводоведение)", en: "Philology (Spanish and translation studies)" },
+  "Linguistics": { es: "Lingüística", ru: "Лингвистика", en: "Linguistics" },
+  "Design (Communication Design)": { es: "Diseño (Diseño de comunicación)", ru: "Дизайн (Коммуникационный дизайн)", en: "Design (Communication Design)" },
+  "Pedagogical studies (Music)": { es: "Estudios pedagógicos (Música)", ru: "Педагогическое образование (музыка)", en: "Pedagogical studies (Music)" },
+  "Philology (English translation studies)": { es: "Filología (Estudios de traducción en inglés)", ru: "Филология (английский перевод)", en: "Philology (English translation studies)" },
+  "Design (Motion Design)": { es: "Diseño (Diseño de movimiento)", ru: "Дизайн (Моушн-дизайн)", en: "Design (Motion Design)" },
+  "Pedagogical studies (English language - extramural)": { es: "Estudios pedagógicos (Inglés - a distancia)", ru: "Педагогическое образование (английский язык, заочное обучение)", en: "Pedagogical studies (English language - extramural)" },
+
+  "Professional training (Interior design - extramural)": { es: "Formación profesional (Diseño de interiores - extramural)", ru: "Профессиональное обучение (дизайн интерьера - заочно)", en: "Professional training (Interior design - extramural)" },
+
+
+  "Conflict studies": { es: "Estudios sobre conflictos", ru: "Конфликтология", en: "Conflict studies" },
+  "Sociology": { es: "Sociología", ru: "Социология", en: "Sociology" },
+  "Politology": { es: "Politología", ru: "Политология", en: "Politology" },
+  "Advertising and public relations": { es: "Publicidad y relaciones públicas", ru: "Реклама и связи с общественностью", en: "Advertising and public relations" },
+  "Journalism": { es: "Periodismo", ru: "Журналистика", en: "Journalism" },
+  "Television": { es: "Televisión", ru: "Телевидение", en: "Television" },
+  "Mediacommunications": { es: "Mediacomunicaciones", ru: "Медиакоммуникации", en: "Mediacommunications" },
+  "Philosophy": { es: "Filosofía", ru: "Философия", en: "Philosophy" },
+  "Religious studies": { es: "Estudios religiosos", ru: "Религиоведение", en: "Religious studies" },
+  "Theology": { es: "Teología", ru: "Теология", en: "Theology" },
+  "Psychology": { es: "Psicología", ru: "Психология", en: "Psychology" },
+  "Pedagogy (Pre-school education)": { es: "Pedagogía (Educación preescolar)", ru: "Педагогика (дошкольное образование)", en: "Pedagogy (Pre-school education)" },
+  "Special education (Defectology)": { es: "Educación especial (Defectología)", ru: "Специальное образование (дефектология)", en: "Special education (Defectology)" },
+  "Pedagogical studies": { es: "Estudios pedagógicos", ru: "Педагогическое образование", en: "Pedagogical studies" },
+  "Pedagogy and psychology of the deviant behaviour": { es: "Pedagogía y psicología del comportamiento desviado", ru: "Педагогика и психология девиантного поведения", en: "Pedagogy and psychology of the deviant behaviour" },
+  "Clinical psychology": { es: "Psicología clínica", ru: "Клиническая психология", en: "Clinical psychology" },
+  "Pedagogical studies (Pre-school education, extramural)": { es: "Estudios pedagógicos (Educación preescolar - a distancia)", ru: "Педагогическое образование (дошкольное образование, заочное)", en: "Pedagogical studies (Pre-school education, extramural)" },
+  "Pedagogical studies (Primary education, extramural)": { es: "Estudios pedagógicos (Educación primaria - a distancia)", ru: "Педагогическое образование (начальное образование, заочное)", en: "Pedagogical studies (Primary education, extramural)" },
+  "Psychological and pedagogical education (Practical psychology of children)": { es: "Educación psicológica y pedagógica (Psicología infantil práctica)", ru: "Психолого-педагогическое образование (практическая психология детей)", en: "Psychological and pedagogical education (Practical psychology of children)" },
+  "Psychological and pedagogical education (Psychology and pedagogy of organizing work with the young)": { es: "Educación psicológica y pedagógica (Psicología y pedagogía del trabajo con jóvenes)", ru: "Психолого-педагогическое образование (психология и педагогика работы с молодежью)", en: "Psychological and pedagogical education (Psychology and pedagogy of organizing work with the young)" },
+  "Program engineering": { es: "Ingeniería de software", ru: "Программная инженерия", en: "Program engineering" },
+  "Economics": { es: "Economía", ru: "Экономика", en: "Economics" },
+  "Management": { es: "Administración", ru: "Менеджмент", en: "Management" },
+  "Management (in English)": { es: "Administración (en inglés)", ru: "Менеджмент (на английском)", en: "Management (in English)" },
+  "Personnel management": { es: "Gestión de personal", ru: "Управление персоналом", en: "Personnel management" },
+  "State and municipal management": { es: "Gestión estatal y municipal", ru: "Государственное и муниципальное управление", en: "State and municipal management" },
+  "Commerce": { es: "Comercio", ru: "Коммерция", en: "Commerce" },
+  "Environmental engineering and water resources management": { es: "Ingeniería ambiental y gestión de recursos hídricos", ru: "Инженерная экология и водные ресурсы", en: "Environmental engineering and water resources management" },
+  "Geography": { es: "Geografía", ru: "География", en: "Geography" },
+  "Mapping and geoinformatics": { es: "Cartografía y geoinformática", ru: "Картография и геоинформатика", en: "Mapping and geoinformatics" },
+  "Service industry": { es: "Industria de servicios", ru: "Сфера услуг", en: "Service industry" },
+  "Tourism": { es: "Turismo", ru: "Туризм", en: "Tourism" },
+  "Pedagogical studies": { es: "Estudios pedagógicos", ru: "Педагогическое образование", en: "Pedagogical studies" },
+  "Economics (part-time)": { es: "Economía (a distancia)", ru: "Экономика (заочно)", en: "Economics (part-time)" },
+  "Management (part-time)": { es: "Administración (a distancia)", ru: "Менеджмент (заочно)", en: "Management (part-time)" },
+  "Hotel industry (extramural)": { es: "Hotelería (a distancia)", ru: "Гостиничное дело (заочно)", en: "Hotel industry (extramural)" },
+  "Quality management": { es: "Gestión de calidad", ru: "Управление качеством", en: "Quality management" },
+  "Robotic production systems management": { es: "Gestión de sistemas de producción robótica", ru: "Управление роботизированными производственными системами", en: "Robotic production systems management" },
+  "Technical physics": { es: "Física técnica", ru: "Техническая физика", en: "Technical physics" },
+  "Customs": { es: "Aduanas", ru: "Таможенное дело", en: "Customs" }
+};
+
+const affinityTranslations = {
+  en: {
+    "low": "low affinity",
+    "medium": "medium affinity",
+    "high": "high affinity"
+  },
+  es: {
+    "low": "baja afinidad",
+    "medium": "afinidad media",
+    "high": "alta afinidad"
+  },
+  ru: {
+    "low": "низкая совместимость",
+    "medium": "средняя совместимость",
+    "high": "высокая совместимость"
+  }
+};

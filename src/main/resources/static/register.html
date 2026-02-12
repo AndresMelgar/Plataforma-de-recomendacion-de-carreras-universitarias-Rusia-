@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Fondo con imagen register.jpg */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/register.jpg') no-repeat center center fixed;
+            background-size: cover;
+            z-index: -1;
+            opacity: 0.8; /* 80% de opacidad */
+        }
+
+        /* Capa oscura para mejor legibilidad */
+        body::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3); /* Filtro oscuro al 30% */
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9); /* Fondo semi-transparente */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            width: 400px;
+            text-align: center;
+            backdrop-filter: blur(5px); /* Efecto de vidrio esmerilado */
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.02); /* Efecto sutil al pasar el mouse */
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            text-align: left;
+            color: #444;
+            font-weight: bold;
+        }
+
+        input {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #007BFF;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Selector de idioma */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .language-btn {
+            padding: 5px 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .language-btn.active {
+            background: #007BFF;
+            border-color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+<!-- Selector de idioma -->
+<div class="language-selector">
+    <button class="language-btn" onclick="changeLanguage('en')">English</button>
+    <button class="language-btn active" onclick="changeLanguage('es')">Español</button>
+    <button class="language-btn" onclick="changeLanguage('ru')">Русский</button>
+</div>
+
+<!-- Contenido principal -->
+<div class="container">
+    <h1 id="register-title">Registro de Usuario</h1>
+    <form id="registerForm">
+        <label for="name" id="name-label">Nombre Completo:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email" id="email-label">Correo Electrónico:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password" id="password-label">Contraseña:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="button" onclick="registerUser()"><span id="register-btn-text">Registrarse</span></button>
+    </form>
+</div>
+
+<script>
+    // Precargar imagen de fondo
+    window.onload = function() {
+        const img = new Image();
+        img.src = 'images/register.jpg';
+    };
+
+    // Textos traducidos
+    const translations = {
+        en: {
+            registerTitle: "User Registration",
+            nameLabel: "Full Name:",
+            emailLabel: "Email:",
+            passwordLabel: "Password:",
+            registerBtnText: "Register"
+        },
+        es: {
+            registerTitle: "Registro de Usuario",
+            nameLabel: "Nombre Completo:",
+            emailLabel: "Correo Electrónico:",
+            passwordLabel: "Contraseña:",
+            registerBtnText: "Registrarse"
+        },
+        ru: {
+            registerTitle: "Регистрация пользователя",
+            nameLabel: "Полное имя:",
+            emailLabel: "Электронная почта:",
+            passwordLabel: "Пароль:",
+            registerBtnText: "Зарегистрироваться"
+        }
+    };
+
+    // Cambiar idioma
+    function changeLanguage(lang) {
+        document.getElementById('register-title').textContent = translations[lang].registerTitle;
+        document.getElementById('name-label').textContent = translations[lang].nameLabel;
+        document.getElementById('email-label').textContent = translations[lang].emailLabel;
+        document.getElementById('password-label').textContent = translations[lang].passwordLabel;
+        document.getElementById('register-btn-text').textContent = translations[lang].registerBtnText;
+
+        // Actualizar botón activo
+        document.querySelectorAll('.language-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if (btn.getAttribute('onclick').includes(lang)) {
+                btn.classList.add('active');
+            }
+        });
+
+        localStorage.setItem('preferredLanguage', lang);
+    }
+
+    // Cargar idioma guardado
+    document.addEventListener('DOMContentLoaded', function() {
+        const savedLang = localStorage.getItem('preferredLanguage') || 'es';
+        changeLanguage(savedLang);
+    });
+
+    // Función de registro
+    async function registerUser() {
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const role = "user";
+
+        try {
+            const response = await fetch('http://localhost:8080/api/users/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, email, password, role }),
+            });
+
+            if (response.ok) {
+                alert("Registro exitoso");
+                window.location.href = 'index.html';
+            } else {
+                alert("Error en el registro. Intente nuevamente.");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("Error de conexión");
+        }
+    }
+</script>
+</body>
+</html>

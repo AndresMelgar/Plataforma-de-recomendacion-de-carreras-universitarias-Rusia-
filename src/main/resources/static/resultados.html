@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="translation_resultados.js"></script> <!-- Traducciones externas -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados del Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        background: url('images/fondo.jpg') no-repeat center center fixed;
+        background-size: cover;
+        position: relative;
+        color: #333;
+    }
+
+    body::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: -1;
+    }
+
+    .main-container {
+        width: 90%;
+        max-width: 1000px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(3px);
+    }
+
+    .main-container:hover {
+        transform: scale(1.01);
+        box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    h1 {
+        color: #0056b3;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .results-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    .chart-container {
+        flex: 1;
+        min-width: 300px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .stats-container {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .stat-card {
+        background: #f1f8ff;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .recommendation-card {
+        background: #e8f5e9;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 30px;
+        border-left: 4px solid #4caf50;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .stat-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #007BFF;
+        margin-top: 5px;
+    }
+
+    .recommendation-value {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    .recommendation-value ul {
+        padding-left: 20px;
+        margin: 10px 0 0 0;
+    }
+
+    .subjects-list {
+        margin-top: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .subject-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px;
+        margin-bottom: 10px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        transition: all 0.3s;
+    }
+
+    .subject-item:hover {
+        background: #e9ecef;
+        transform: translateX(5px);
+    }
+
+    .subject-name {
+        font-weight: 500;
+    }
+
+    .subject-score {
+        font-weight: bold;
+        color: #007BFF;
+    }
+
+    h2 {
+        color: #333;
+        font-size: 22px;
+        border-bottom: 2px solid #007BFF;
+        padding-bottom: 8px;
+        margin-top: 0;
+    }
+
+    h3 {
+        color: #2e7d32;
+        margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+        .results-container {
+            flex-direction: column;
+        }
+
+        .main-container {
+            padding: 20px;
+            width: 95%;
+        }
+
+        .stat-card, .recommendation-card {
+            padding: 15px;
+        }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+  <h1 id="test-results-title">Resultados del Examen</h1>
+  <div class="results-container">
+    <div class="chart-container">
+      <canvas id="materiasChart"></canvas>
+    </div>
+    <div class="stats-container">
+      <div class="stat-card"><div id="total-questions-label"></div><div class="stat-value" id="total-questions">30</div></div>
+      <div class="stat-card"><div id="answered-questions-label"></div><div class="stat-value" id="answered-questions">0</div></div>
+      <div class="stat-card"><div id="correct-answers-label"></div><div class="stat-value" id="correct-answers">0</div></div>
+      <div class="stat-card"><div id="incorrect-answers-label"></div><div class="stat-value" id="incorrect-answers">0</div></div>
+    </div>
+  </div>
+
+  <div class="subjects-list">
+    <h2 id="performance-by-subject"></h2>
+    <div id="subjects-results"></div>
+  </div>
+
+  <div id="course-recommendation" class="recommendation-card" style="margin-top: 20px; display: none;">
+    <h3 id="recommended-course-title"></h3>
+    <p id="recommended-course-text"></p>
+    <a id="recommendation-url" target="_blank" style="display: inline-block; margin-top: 10px; padding: 10px 15px; background-color: #4caf50; color: white; text-decoration: none; border-radius: 6px; transition: background-color 0.3s ease;">
+      <span id="recommendation-button-text"></span>
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const lang = localStorage.getItem('preferredLanguage') || 'es';
+    applyLanguage(lang);
+    loadResults(lang);
+  });
+
+  function applyLanguage(lang) {
+    const trans = translations[lang];
+    document.getElementById('test-results-title').textContent = trans.testResultsTitle;
+    document.getElementById('total-questions-label').textContent = trans.totalQuestionsLabel;
+    document.getElementById('answered-questions-label').textContent = trans.answeredQuestionsLabel;
+    document.getElementById('correct-answers-label').textContent = trans.correctAnswersLabel;
+    document.getElementById('incorrect-answers-label').textContent = trans.incorrectAnswersLabel;
+    document.getElementById('performance-by-subject').textContent = trans.performanceBySubject;
+  }
+
+  function loadResults(lang) {
+    const userId = new URLSearchParams(window.location.search).get('userId');
+    const trans = translations[lang];
+
+    fetch(`http://localhost:8080/api/results/summary/${userId}`)
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('answered-questions').textContent = data.answeredQuestions;
+        const subjectsWithScore = data.materias.filter(m => m.puntaje > 0);
+        const correctAnswers = subjectsWithScore.reduce((sum, m) => sum + m.puntaje, 0);
+        document.getElementById('correct-answers').textContent = correctAnswers;
+        document.getElementById('incorrect-answers').textContent = data.answeredQuestions - correctAnswers;
+
+        // 📊 Gráfico traducido
+        const ctx = document.getElementById('materiasChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: subjectsWithScore.map(m => subjectTranslations[m.nombre]?.[lang] || m.nombre),
+            datasets: [{ data: subjectsWithScore.map(m => m.puntaje), backgroundColor: ['#36A2EB', '#FF6384', '#4BC0C0'] }]
+          },
+          options: { plugins: { legend: { position: 'right' } } }
+        });
+
+        // 📋 Lista de materias traducidas
+        const subjectsContainer = document.getElementById('subjects-results');
+        subjectsContainer.innerHTML = '';
+        const correctText = trans.correctAnswersShort;
+
+        subjectsWithScore.sort((a, b) => b.puntaje - a.puntaje).forEach(subject => {
+          const translatedName = subjectTranslations[subject.nombre]?.[lang] || subject.nombre;
+          const div = document.createElement('div');
+          div.className = 'subject-item';
+          div.innerHTML = `<span class="subject-name">${translatedName}</span><span class="subject-score">${subject.puntaje} ${correctText}</span>`;
+          subjectsContainer.appendChild(div);
+        });
+
+        // 📘 Curso recomendado
+        if (data.recommendationUrl) {
+          const urls = data.recommendationUrl.split("|||");
+          const minResultSubject = subjectsWithScore.reduce((min, current) => current.puntaje < min.puntaje ? current : min);
+          const translatedMinSubject = subjectTranslations[minResultSubject.nombre]?.[lang] || minResultSubject.nombre;
+
+          const linksHtml = urls.map(url =>
+            `<a href="${url}" target="_blank" style="display: inline-block; margin: 5px 0; padding: 8px 12px; background-color: #4caf50; color: white; text-decoration: none; border-radius: 6px;">
+              ${trans.recommendedCourseButton} (${translatedMinSubject})
+            </a>`
+          ).join("");
+
+          const container = document.getElementById("course-recommendation");
+          container.style.display = "block";
+          container.innerHTML = `
+            <h3>${trans.recommendedCourseTitle}</h3>
+            <p>${trans.recommendedCourseText}</p>
+            ${linksHtml}
+          `;
+        }
+
+        // 🎓 Carreras recomendadas
+        fetch(`http://localhost:8080/api/results/recommend/${userId}`)
+          .then(response => response.text())
+          .then(recommendation => {
+            const careers = recommendation.split(',').map(c => c.trim());
+            const recommendationDiv = document.createElement('div');
+            recommendationDiv.className = 'recommendation-card';
+            recommendationDiv.innerHTML = `
+              <h3>${trans.recommendedCareers}</h3>
+              <div class="recommendation-value">
+              <ul>
+  ${careers.map(c => {
+    const match = c.match(/^(.*?)(?:\s\(([^()]+)\))?\s\((low|medium|high) affinity\s*-\s*(\d+\.\d+)%\)$/);
+    if (match) {
+      const baseName = match[1].trim(); // carrera
+      const specialization = match[2]; // ej. "Data science", puede ser undefined
+      const affinityKey = match[3]; // low / medium / high
+      const affinityValue = match[4]; // porcentaje
+
+      const translatedBase = careerTranslations[baseName]?.[lang] || baseName;
+      const translatedAffinity = affinityTranslations[lang][affinityKey] || affinityKey;
+
+      const translatedFullName = specialization
+        ? `${translatedBase} (${specialization})`
+        : translatedBase;
+
+      return `<li>${translatedFullName} (${translatedAffinity} - ${affinityValue}%)</li>`;
+    } else {
+      return `<li>${c}</li>`; // Fallback por si algo no matchea
+    }
+  }).join('')}
+</ul>
+
+
+
+              </div>`;
+            document.querySelector('.subjects-list').appendChild(recommendationDiv);
+          });
+      });
+  }
+</script>
+</body>
+</html>

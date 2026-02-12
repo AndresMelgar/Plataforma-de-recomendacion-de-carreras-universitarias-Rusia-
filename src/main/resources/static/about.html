@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Rusia</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f2f6fa;
+      color: #222;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #007BFF;
+      color: white;
+      padding: 20px 30px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    main {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      color: #0056b3;
+      border-left: 5px solid #007BFF;
+      padding-left: 10px;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 17px;
+      text-align: justify;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 20px;
+      }
+
+      header {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header-title">Sobre la vida en Rusia</header>
+
+<main id="content">
+
+</main>
+
+<script>
+  const content = {
+    es: {
+      title: "Sobre la vida en Rusia",
+      sections: [
+        {
+          title: "FEDERACIÓN RUSA: Universidades en Rusia",
+          text: `De acuerdo con la OCDE, Rusia es el país más educado del mundo, superando a Canadá, Japón, Israel y EE.UU. Más de la mitad de los rusos tiene educación superior.
+El país destaca en ciencia, tecnología, poder nuclear e innovación gracias a su sólida infraestructura educativa conformada por más de 650 universidades públicas, universidades federales, institutos de investigación, escuelas técnicas y de idiomas.
+Cada año, más de 200.000 estudiantes de 168 países eligen Rusia por su educación de alta calidad a precios accesibles.`
+        },
+        {
+          title: "Geografía, Territorio y Clima",
+          text: `Rusia está ubicada al este de Europa y al norte de Asia, es el país más extenso del mundo con 17.098.246 km² y comparte fronteras con 14 países.
+La mejor época para visitarla es de mayo a septiembre, con temperaturas diurnas entre 21°C y 31°C. Primavera y otoño son impredecibles, por lo que se recomienda llevar zapatos impermeables y chaqueta.
+Tiene 11 husos horarios. Moscú y San Petersburgo están en GMT+3.`
+        },
+        {
+          title: "Población e Idioma",
+          text: `Rusia tiene 143.5 millones de habitantes. La mayoría son rusos (eslavos), pero también hay más de 100 grupos étnicos, como ucranianos, tártaros, armenios, kazajos, hebreos y alemanes. El idioma oficial es el ruso.`
+        },
+        {
+          title: "Divisa",
+          text: `La moneda es el rublo (RUB). Cambiar dinero es fácil en ciudades y pueblos medianos. Las ciudades con más de 1000 habitantes suelen contar con bancos o casas de cambio.`
+        },
+        {
+          title: "Religión",
+          text: `Aproximadamente la mitad de los rusos son ateos. Entre los creyentes, predominan los ortodoxos. También se practican el islam, judaísmo, budismo y catolicismo.`
+        },
+        {
+          title: "Ciudades Principales",
+          text: `Rusia está dividida en 21 repúblicas, 6 territorios, 49 regiones, 1 región autónoma, 10 distritos autónomos y 2 ciudades federales: Moscú y San Petersburgo.
+Moscú es la capital y otras ciudades importantes son: San Petersburgo, Novosibirsk, Kazán, Ekaterimburgo, entre otras.`
+        }
+      ]
+    },
+    en: {
+      title: "About Life in Russia",
+      sections: [
+        {
+          title: "RUSSIAN FEDERATION: Universities in Russia",
+          text: `According to the OECD, Russia is the most educated country in the world, surpassing Canada, Japan, Israel, and the US. Over half of the Russian population has higher education.
+The country excels in science, technology, nuclear power, and innovation thanks to its solid infrastructure of 650+ public universities, federal institutions, and research centers.
+More than 200,000 international students from 168 countries choose Russia each year for its high-quality and affordable education.`
+        },
+        {
+          title: "Geography, Territory and Climate",
+          text: `Russia spans Eastern Europe and Northern Asia and is the world's largest country with 17,098,246 km², sharing borders with 14 nations.
+The best time to visit is from May to September. Daytime temperatures range from 21°C to 31°C. Spring and autumn are unpredictable; waterproof shoes and a jacket are recommended.
+There are 11 time zones. Moscow and St. Petersburg are at GMT+3.`
+        },
+        {
+          title: "Population and Language",
+          text: `Russia has 143.5 million people. Most are ethnic Russians, but there are over 100 ethnic groups including Ukrainians, Tatars, Armenians, Kazakhs, Jews, and Germans. The official language is Russian.`
+        },
+        {
+          title: "Currency",
+          text: `The currency is the ruble (RUB). Currency exchange is easy in cities. Towns with more than 1,000 people usually have banks or exchange offices.`
+        },
+        {
+          title: "Religion",
+          text: `About half the population is atheist. The majority of believers are Orthodox Christians. Islam, Judaism, Buddhism, and Catholicism are also practiced.`
+        },
+        {
+          title: "Main Cities",
+          text: `Russia has 21 republics, 6 territories, 49 regions, 1 autonomous region, 10 autonomous districts, and 2 federal cities: Moscow and St. Petersburg.
+Moscow is the capital. Other major cities include St. Petersburg, Novosibirsk, Kazan, and Yekaterinburg.`
+        }
+      ]
+    },
+    ru: {
+      title: "О жизни в России",
+      sections: [
+        {
+          title: "РОССИЙСКАЯ ФЕДЕРАЦИЯ: Университеты России",
+          text: `Согласно ОЭСР, Россия — самая образованная страна в мире, опережающая Канаду, Японию, Израиль и США. Более половины населения имеет высшее образование.
+Страна славится достижениями в науке, технологиях и инновациях благодаря более чем 650 государственным университетам и исследовательским институтам.
+Ежегодно более 200 000 студентов из 168 стран приезжают учиться в Россию.`
+        },
+        {
+          title: "География, территория и климат",
+          text: `Россия — самая большая страна в мире, расположенная в Восточной Европе и Северной Азии. Граничит с 14 странами. Площадь — 17 098 246 км².
+Лучшее время для визита — с мая по сентябрь. Температуры от 21°C до 31°C днем. Весна и осень непредсказуемы. Рекомендуется водостойкая обувь и куртка.
+В стране 11 часовых поясов. В Москве и Санкт-Петербурге — GMT+3.`
+        },
+        {
+          title: "Население и язык",
+          text: `В России проживает 143,5 млн человек. Большинство — русские (славяне), но также есть украинцы, татары, армяне, казахи, евреи, немцы и другие. Официальный язык — русский.`
+        },
+        {
+          title: "Валюта",
+          text: `Валюта — рубль (RUB). Обмен валюты доступен в городах и крупных поселках.`
+        },
+        {
+          title: "Религия",
+          text: `Около половины россиян — атеисты. Среди верующих преобладают православные. Также практикуются ислам, иудаизм, буддизм и католицизм.`
+        },
+        {
+          title: "Крупные города",
+          text: `Россия делится на 21 республику, 6 краев, 49 областей, 1 автономную область, 10 автономных округов и 2 города федерального значения: Москва и Санкт-Петербург.
+Москва — столица. Крупные города: Санкт-Петербург, Новосибирск, Казань, Екатеринбург.`
+        }
+      ]
+    }
+  };
+
+  function renderContent(lang) {
+    const langData = content[lang] || content["es"];
+    document.getElementById("header-title").textContent = langData.title;
+    const container = document.getElementById("content");
+    container.innerHTML = "";
+
+    langData.sections.forEach(section => {
+      const sec = document.createElement("section");
+      const h2 = document.createElement("h2");
+      const p = document.createElement("p");
+
+      h2.textContent = section.title;
+      p.textContent = section.text;
+
+      sec.appendChild(h2);
+      sec.appendChild(p);
+      container.appendChild(sec);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const selectedLang = localStorage.getItem("preferredLanguage") || "es";
+    renderContent(selectedLang);
+  });
+</script>
+
+</body>
+</html>

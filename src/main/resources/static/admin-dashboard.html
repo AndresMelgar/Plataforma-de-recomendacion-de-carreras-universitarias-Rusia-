@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          min-height: 100vh;
+          margin: 0;
+          padding: 20px;
+          background: url('images/fondo.jpg') no-repeat center center fixed;
+          background-size: cover;
+          position: relative;
+        }
+
+        body::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.3);
+          z-index: -1;
+        }
+
+        .main-container {
+          width: 100%;
+          max-width: 1100px;
+          background: rgba(255, 255, 255, 0.96);
+          padding: 30px;
+          border-radius: 10px;
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+          backdrop-filter: blur(3px);
+        }
+
+        h1, h2 {
+          text-align: center;
+          color: #0056b3;
+          margin-top: 0;
+        }
+
+        table {
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 20px;
+          background-color: white;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+          border-radius: 10px;
+        }
+
+        th, td {
+          padding: 12px;
+          text-align: left;
+          border-bottom: 1px solid #ddd;
+        }
+
+        th {
+          background-color: #0056b3;
+          color: white;
+        }
+
+        tr:hover {
+          background-color: #f1f1f1;
+        }
+
+        .action-btn {
+          padding: 6px 10px;
+          margin-right: 5px;
+          font-size: 12px;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+        }
+
+        .delete-btn {
+          background-color: #e74c3c;
+          color: white;
+        }
+
+        .promote-btn {
+          background-color: #27ae60;
+          color: white;
+        }
+
+        .demote-btn {
+          background-color: #f39c12;
+          color: white;
+        }
+
+        form {
+          margin-top: 40px;
+          background: white;
+          padding: 20px;
+          border-radius: 10px;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        label {
+          font-weight: bold;
+        }
+
+        input[type="text"], textarea, select {
+          width: 100%;
+          padding: 8px;
+          margin-top: 6px;
+          margin-bottom: 16px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        }
+
+        input[type="file"] {
+          margin-bottom: 16px;
+        }
+
+        button[type="submit"] {
+          background-color: #0056b3;
+          color: white;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+          background-color: #004494;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <h1 id="user-list-title">Lista de Usuarios</h1>
+    <table id="usersTable">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th id="th-name">Nombre</th>
+            <th>Email</th>
+            <th id="th-role">Rol</th>
+            <th id="th-actions">Acciones</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h2 id="create-question-title">Crear Nueva Pregunta</h2>
+    <form id="questionForm">
+        <label id="subject-label">Materia:</label>
+        <select name="subjectId" required>
+            <option value="1">Mathematics</option>
+            <option value="2">Computer Science</option>
+            <option value="3">Russian Language</option>
+            <option value="4">English Language</option>
+            <option value="5">Physics</option>
+            <option value="6">Chemistry</option>
+            <option value="7">Biology</option>
+            <option value="8">Geography</option>
+            <option value="9">Social Studies</option>
+            <option value="10">French Language</option>
+            <option value="11">German Language</option>
+            <option value="12">Spanish Language</option>
+            <option value="13">Literature</option>
+            <option value="14">History</option>
+        </select>
+
+        <label id="type-label">Tipo de Pregunta:</label>
+        <select name="type" id="questionType" required>
+            <option value="open">Pregunta Abierta</option>
+            <option value="multiple-choice">Opción Múltiple</option>
+        </select>
+
+        <label id="text-label">Texto de la Pregunta:</label>
+        <textarea name="questionText" required></textarea>
+
+        <div id="optionsGroup" style="display: none;">
+            <label>Opción 1:</label>
+            <input type="text" name="option1">
+            <label>Opción 2:</label>
+            <input type="text" name="option2">
+            <label>Opción 3:</label>
+            <input type="text" name="option3">
+            <label>Opción 4:</label>
+            <input type="text" name="option4">
+        </div>
+
+        <label id="answer-label">Respuesta Correcta:</label>
+        <input type="text" name="correctAnswer" required>
+
+        <label id="image-label">Imagen (opcional):</label>
+        <input type="file" name="image">
+
+        <button type="submit" id="submit-button">Guardar Pregunta</button>
+    </form>
+</div>
+
+<script>
+    const translations = {
+      en: {
+        userList: "User List",
+        name: "Name",
+        role: "Role",
+        actions: "Actions",
+        delete: "Delete",
+        promote: "Promote",
+        demote: "Demote",
+        createQuestion: "Create New Question",
+        subject: "Subject",
+        type: "Question Type",
+        text: "Question Text",
+        answer: "Correct Answer",
+        image: "Image (optional)",
+        save: "Save Question"
+      },
+      es: {
+        userList: "Lista de Usuarios",
+        name: "Nombre",
+        role: "Rol",
+        actions: "Acciones",
+        delete: "Eliminar",
+        promote: "Hacer Admin",
+        demote: "Quitar Admin",
+        createQuestion: "Crear Nueva Pregunta",
+        subject: "Materia",
+        type: "Tipo de Pregunta",
+        text: "Texto de la Pregunta",
+        answer: "Respuesta Correcta",
+        image: "Imagen (opcional)",
+        save: "Guardar Pregunta"
+      },
+      ru: {
+        userList: "Список пользователей",
+        name: "Имя",
+        role: "Роль",
+        actions: "Действия",
+        delete: "Удалить",
+        promote: "Сделать админом",
+        demote: "Убрать админа",
+        createQuestion: "Создать новый вопрос",
+        subject: "Предмет",
+        type: "Тип вопроса",
+        text: "Текст вопроса",
+        answer: "Правильный ответ",
+        image: "Изображение (необязательно)",
+        save: "Сохранить вопрос"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+      document.getElementById("user-list-title").textContent = t.userList;
+      document.getElementById("th-name").textContent = t.name;
+      document.getElementById("th-role").textContent = t.role;
+      document.getElementById("th-actions").textContent = t.actions;
+      document.getElementById("create-question-title").textContent = t.createQuestion;
+      document.getElementById("subject-label").textContent = t.subject;
+      document.getElementById("type-label").textContent = t.type;
+      document.getElementById("text-label").textContent = t.text;
+      document.getElementById("answer-label").textContent = t.answer;
+      document.getElementById("image-label").textContent = t.image;
+      document.getElementById("submit-button").textContent = t.save;
+    }
+
+    async function loadUsers() {
+      try {
+        const currentUserName = localStorage.getItem("userName");
+        const lang = localStorage.getItem("preferredLanguage") || 'es';
+        const t = translations[lang];
+
+        const response = await fetch(`http://localhost:8080/api/users/all?name=${encodeURIComponent(currentUserName)}`);
+        if (!response.ok) throw new Error(await response.text());
+
+        const users = await response.json();
+        const tableBody = document.querySelector("#usersTable tbody");
+        tableBody.innerHTML = "";
+
+        users.forEach(user => {
+          const row = document.createElement("tr");
+          let actionButtons = `<button class="action-btn delete-btn" onclick="deleteUser(${user.id})">${t.delete}</button>`;
+          if (user.name !== currentUserName) {
+            actionButtons += user.role === "user"
+              ? `<button class="action-btn promote-btn" onclick="promoteUser(${user.id})">${t.promote}</button>`
+              : `<button class="action-btn demote-btn" onclick="demoteUser(${user.id})">${t.demote}</button>`;
+          }
+
+          row.innerHTML = `
+            <td>${user.id}</td>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+            <td>${user.role}</td>
+            <td>${actionButtons}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+
+      } catch (error) {
+        console.error("Error al cargar los usuarios:", error);
+        alert("Hubo un error al cargar los usuarios.");
+      }
+    }
+
+    async function deleteUser(id) {
+      if (!confirm("¿Estás seguro de que deseas eliminar este usuario?")) return;
+      const response = await fetch(`http://localhost:8080/api/users/${id}`, { method: "DELETE" });
+      if (response.ok) {
+        alert("Usuario eliminado exitosamente");
+        loadUsers();
+      } else {
+        alert("Error al eliminar usuario");
+      }
+    }
+
+    async function promoteUser(id) {
+      const response = await fetch(`http://localhost:8080/api/users/${id}/promote`, { method: "PUT" });
+      if (response.ok) {
+        alert("Usuario promovido a admin");
+        loadUsers();
+      } else {
+        alert("Error al cambiar el rol");
+      }
+    }
+
+    async function demoteUser(id) {
+      if (!confirm("¿Seguro que deseas quitar el rol de administrador?")) return;
+      const response = await fetch(`http://localhost:8080/api/users/${id}/demote`, { method: "PUT" });
+      if (response.ok) {
+        alert("Rol cambiado a 'user'");
+        loadUsers();
+      } else {
+        alert("Error al quitar el rol");
+      }
+    }
+
+    document.getElementById("questionType").addEventListener("change", function () {
+      const optionsGroup = document.getElementById("optionsGroup");
+      const isMultiple = this.value === "multiple-choice";
+      optionsGroup.style.display = isMultiple ? "block" : "none";
+      document.querySelectorAll("#optionsGroup input").forEach(input => input.required = isMultiple);
+    });
+
+    document.getElementById("questionForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const form = event.target;
+      const formData = new FormData(form);
+      const questionData = {
+        questionText: formData.get("questionText"),
+        option1: formData.get("option1"),
+        option2: formData.get("option2"),
+        option3: formData.get("option3"),
+        option4: formData.get("option4"),
+        correctAnswer: formData.get("correctAnswer"),
+        type: formData.get("type"),
+        subjectId: parseInt(formData.get("subjectId")),
+        questionImage: formData.get("image")?.name || ""
+      };
+
+      try {
+        const response = await fetch("http://localhost:8080/api/questions/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(questionData)
+        });
+
+        if (response.ok) {
+          alert("Pregunta creada exitosamente.");
+          form.reset();
+          document.getElementById("optionsGroup").style.display = "none";
+        } else {
+          const errorText = await response.text();
+          alert("Error al guardar la pregunta: " + errorText);
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Error al enviar la pregunta");
+      }
+    });
+
+    window.onload = () => {
+      const lang = localStorage.getItem("preferredLanguage") || 'es';
+      applyLanguage(lang);
+      loadUsers();
+    };
+</script>
+</body>
+</html>
