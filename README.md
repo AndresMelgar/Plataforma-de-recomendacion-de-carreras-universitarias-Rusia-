@@ -1,0 +1,2 @@
+# Plataforma-de-recomendacion-de-carreras-universitarias-Rusia-
+Plataforma web desarrollada como proyecto de titulación. El sistema permite la generación dinámica de exámenes por materias, análisis de rendimiento del usuario y visualización de resultados mediante gráficos.  Fue desarrollada utilizando Java, Spring Boot, Spring Security, HTML, CSS, JavaScript, y base de datos relacional, implementando APIs REST
